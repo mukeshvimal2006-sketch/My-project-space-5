@@ -1,0 +1,246 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>S. MUGESH - Portfolio</title>  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">  
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />  
+  <style>  
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');  
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}  
+    html{overflow-x:hidden;}  
+    body {  
+      width: 100%;  
+      min-height: 100vh;  
+      color: #fff;  
+      background: radial-gradient(circle at 20% 20%, #0d0d2b, #000000 80%);  
+      overflow-x: hidden;  
+      overflow-y: auto;  
+      position: relative;  
+    }  
+    body::before {  
+      content: "";  
+      position: absolute;top:0;left:0;width:100%;height:100%;  
+      background-image:  
+        radial-gradient(2px 2px at 20% 30%, white, transparent),  
+        radial-gradient(1px 1px at 40% 70%, #00E8F8, transparent),  
+        radial-gradient(2px 2px at 80% 20%, #fff, transparent),  
+        radial-gradient(1.5px 1.5px at 60% 80%, #ffef8a, transparent),  
+        radial-gradient(2px 2px at 75% 40%, #fff, transparent),  
+        radial-gradient(1px 1px at 10% 90%, #00E8F8, transparent),  
+        radial-gradient(1.5px 1.5px at 90% 60%, #fff, transparent);  
+      background-repeat: repeat;  
+      background-size: 200px 200px;  
+      animation: twinkle 8s linear infinite;  
+      opacity: 0.8; z-index:0;  
+    }  
+    @keyframes twinkle {from{background-position:0 0;}to{background-position:200px 200px;}}  
+
+    header {padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.8);position:sticky;top:0;z-index:1000;}  
+.logo a {font-size:1.8rem;font-weight:bold;color:#00E8F8;text-decoration:none;text-transform:uppercase;}  
+nav a {margin-left:1.2rem;text-decoration:none;color:#fff;font-weight:600;position:relative;}  
+nav a.active,nav a:hover {color:#00E8F8;}  
+nav a::before {content:"";position:absolute;bottom:-3px;left:0;width:0%;height:2px;background:#00E8F8;transition:.3s;}  
+nav a:hover::before {width:100%;}  
+
+section {padding:4rem 8%;position:relative;z-index:1;}  
+section h2 {text-align:center;color:#00E8F8;margin-bottom:2rem;font-size:2rem;text-transform:uppercase;}  
+
+/* HERO SECTION */  
+.main-container {display:flex;justify-content:space-evenly;align-items:center;min-height:90vh;position:relative;}  
+.main-container .image {width:40%;}  
+.main-container .image img {width:100%;border-radius:12px;}  
+.main-container .content {width:50%;}  
+.content h1 {font-size:2.5rem;margin-bottom:1rem;text-transform:uppercase;}  
+.content h1 span {color:#00E8F8;text-shadow:0 0 10px #00E8F8;}  
+.typewriter {font-size:1.5rem;font-weight:600;margin-bottom:1rem;}  
+.typewriter span {color:#00E8F8;position:relative;}  
+.typewriter span::before {content:"Developer";animation:words 10s infinite;}  
+.typewriter span::after {content:"";position:absolute;right:-8px;top:0;height:100%;border-left:2px solid #fff;animation:cursor .6s linear infinite;}  
+@keyframes cursor {50%{border-color:transparent;}}  
+@keyframes words {0%,50%{content:"Developer";}51%,100%{content:"Designer";}}  
+.content p {margin:1rem 0;}  
+.social-links a {display:inline-flex;justify-content:center;align-items:center;width:3rem;height:3rem;margin:.5rem;border:2px solid #00E8F8;border-radius:50%;color:#00E8F8;transition:.3s;}  
+.social-links a:hover {background:#00E8F8;color:#000;transform:scale(1.2);}  
+.content button {margin-top:1.5rem;padding:.8rem 1.5rem;border:none;background:linear-gradient(90deg,#00E8F8,#0072ff);color:#fff;font-weight:600;border-radius:8px;cursor:pointer;}  
+.content button:hover {opacity:.85;}  
+
+/* SKILLS */  
+.skills .skill {margin-bottom:1.5rem;}  
+.skill-name {font-weight:600;margin-bottom:.4rem;}  
+.progress {background:#2a2f38;border-radius:20px;overflow:hidden;}  
+.progress-bar {height:12px;background:linear-gradient(90deg,#00E8F8,#0072ff);width:0;animation:load 2s forwards;}  
+@keyframes load {from{width:0;}to{width:var(--w);}}  
+
+/* PROJECTS */  
+.projects {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}  
+.project {background:#2a2f38;padding:1.5rem;border-radius:10px;transition:.3s;}  
+.project:hover {transform:translateY(-5px);}  
+.project h3 {color:#00E8F8;margin-bottom:.7rem;}  
+
+/* ABOUT / EXPERIENCE */  
+.about, .experience {max-width:1000px;margin:auto;}  
+.about-content {display:flex;gap:2rem;align-items:center;flex-wrap:wrap;}  
+.about-content img {width:250px;border-radius:12px;}  
+.timeline {border-left:3px solid #00E8F8;margin:2rem 0;padding-left:2rem;}  
+.timeline div {margin-bottom:1.5rem;}  
+.timeline h3 {color:#00E8F8;}  
+
+/* CONTACT */  
+.contact {max-width:600px;margin:auto;text-align:center;}  
+form {display:grid;gap:1rem;}  
+input,textarea {padding:.9rem;border-radius:8px;border:none;font-size:1rem;}  
+button {background:linear-gradient(90deg,#00E8F8,#0072ff);border:none;padding:.9rem;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;}  
+button:hover {opacity:.85;}  
+
+footer {text-align:center;padding:1rem;background:#111;margin-top:2rem;font-size:.9rem;color:#bbb;text-transform:uppercase;}  
+
+/* Astronaut */  
+.astronaut {  
+  position: absolute;  
+  top: 10%;  
+  left: -100px;  
+  width: 80px;  
+  animation: floatAcross 25s linear infinite, floatUpDown 6s ease-in-out infinite;  
+  z-index: 2;  
+}  
+@keyframes floatAcross {  
+  from { left: -100px; top: 15%; transform: rotate(0deg); }  
+  to { left: 110%; top: 35%; transform: rotate(360deg); }  
+}  
+@keyframes floatUpDown {  
+  0%, 100% { transform: translateY(0); }  
+  50% { transform: translateY(-20px); }  
+}  
+  </style>  
+</head>  
+<body>  
+  <!-- NAVBAR -->  
+  <header>  
+    <div class="logo"><a href="#">S. MUGESH</a></div>  
+    <nav>  
+      <a href="#home" class="active">Home</a>  
+      <a href="#about">About</a>  
+      <a href="#skills">Skills</a>  
+      <a href="#projects">Projects</a>  
+      <a href="#experience">Experience</a>  
+      <a href="#resume">Resume</a>  
+      <a href="#contact">Contact</a>  
+    </nav>  
+  </header>  
+
+  <!-- HERO -->  
+  <section id="home">  
+    <div class="main-container">  
+      <!-- Astronaut floating -->  
+      <img src="https://cdn-icons-png.flaticon.com/512/3212/3212608.png" alt="Astronaut" class="astronaut">  
+      <div class="image" data-aos="zoom-in-right" data-aos-duration="2500">  
+        <img src="main.png" alt="Profile">  
+      </div>  
+      <div class="content">  
+        <h1 data-aos="fade-left" data-aos-duration="1000" data-aos-delay="800">Hey I'm <span>S. MUGESH</span></h1>  
+        <div class="typewriter" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="900">I'm a <span></span></div>  
+        <p data-aos="flip-up" data-aos-duration="1000" data-aos-delay="1000">  
+          Passionate web developer with skills in HTML, CSS, JavaScript, and responsive design. I love creating interactive websites.  
+        </p>  
+        <div class="social-links" data-aos="flip-down" data-aos-duration="1000" data-aos-delay="1200">  
+          <a href="#"><i class="fa-brands fa-github"></i></a>  
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>  
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>  
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>  
+        </div>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- ABOUT -->  
+  <section id="about">  
+    <h2>About Me</h2>  
+    <div class="about-content">  
+      <img src="about.png" alt="About S. MUGESH">  
+      <div>  
+        <p>Hello! I'm <b>S. MUGESH</b>, a creative and detail-oriented web developer. I love bringing ideas to life with clean code and modern designs. When I'm not coding, I enjoy exploring new tech trends and gaming.</p>  
+        <ul>  
+          <li><strong>Education:</strong> B.Sc. Computer Science (in progress)</li>  
+          <li><strong>Interests:</strong> Web Development, UI/UX, Open Source</li>  
+          <li><strong>Location:</strong> India</li>  
+        </ul>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- SKILLS -->  
+  <section id="skills">  
+    <h2>Skills</h2>  
+    <div class="skills">  
+      <div class="skill"><div class="skill-name">HTML</div><div class="progress"><div class="progress-bar" style="--w:90%"></div></div></div>  
+      <div class="skill"><div class="skill-name">CSS</div><div class="progress"><div class="progress-bar" style="--w:85%"></div></div></div>  
+      <div class="skill"><div class="skill-name">JavaScript</div><div class="progress"><div class="progress-bar" style="--w:70%"></div></div></div>  
+      <div class="skill"><div class="skill-name">Responsive Design</div><div class="progress"><div class="progress-bar" style="--w:80%"></div></div></div>  
+    </div>  
+  </section>  
+
+  <!-- PROJECTS -->  
+  <section id="projects">  
+    <h2>Projects</h2>  
+    <div class="projects">  
+      <div class="project"><h3>Portfolio Website</h3><p>Designed a colorful personal portfolio showcasing resume-based details.</p></div>  
+      <div class="project"><h3>Blog Layout</h3><p>Built a responsive blog website using CSS Grid and Flexbox.</p></div>  
+      <div class="project"><h3>Calculator App</h3><p>Developed a simple calculator using HTML, CSS, and JavaScript.</p></div>  
+    </div>  
+  </section>  
+
+  <!-- EXPERIENCE -->  
+  <section id="experience">  
+    <h2>Experience</h2>  
+    <div class="experience">  
+      <div class="timeline">  
+        <div>  
+          <h3>Frontend Intern</h3>  
+          <p>Worked on responsive UI and modern design techniques (2024)</p>  
+        </div>  
+        <div>  
+          <h3>Freelance Projects</h3>  
+          <p>Built websites for local businesses and college projects</p>  
+        </div>  
+        <div>  
+          <h3>Student Developer</h3>  
+          <p>Constantly learning new technologies like React and Node.js</p>  
+        </div>  
+      </div>  
+    </div>  
+  </section>  
+
+  <!-- RESUME -->  
+  <section id="resume">  
+    <h2>My Resume</h2>  
+    <div class="contact" data-aos="fade-up" data-aos-duration="1000">  
+      <p>You can view or download my resume below:</p>  
+      <a href="resume.pdf" target="_blank"><button>📄 View Resume</button></a>  
+      <a href="resume.pdf" download><button>⬇️ Download Resume</button></a>  
+    </div>  
+  </section>  
+
+  <!-- CONTACT -->  
+  <section id="contact">  
+    <h2>Contact Me</h2>  
+    <div class="contact">  
+      <p>Email: <a href="mailto:mukeshvimal2006@gmail.com">mukeshvimal2006@gmail.com</a></p>  
+      <form onsubmit="event.preventDefault(); alert('Message sent! (Demo)')">  
+        <input type="text" placeholder="Your Name" required>  
+        <input type="email" placeholder="Your Email" required>  
+        <textarea placeholder="Your Message" required></textarea>  
+        <button type="submit">Send Message</button>  
+      </form>  
+    </div>  
+  </section>  
+
+  <!-- FOOTER -->  
+  <footer>© 2025 S. MUGESH | PORTFOLIO</footer>  
+
+  <!-- AOS -->  
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>  
+  <script>AOS.init({offset:0});</script>  
+</body>  
+</html>
